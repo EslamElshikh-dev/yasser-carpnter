@@ -52,9 +52,9 @@ A professional local service website developed specifically for carpentry and cu
 
 ## 👨‍💻 Developed By
 
-**Eslam Elshikh**  
+**Eslam Elshikh**
 *Google Developer & Product's Expert | Cyber Security Engineer | UI/UX Designer*
 
-- 🌐 [eslam-elshikh.com](https://eslam-elshikh.com)
+- 🌐 [eslam-elshikh.com](https://www.eslam-elshikh.com/)
 - 📝 [blog.eslam-elshikh.com](https://blog.eslam-elshikh.com)
 - 🐙 GitHub: [@EslamElshikh-dev](https://github.com/EslamElshikh-dev)
