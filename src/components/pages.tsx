@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, ChevronDown, Clock3, MapPin, MessageCircle, PencilRuler, Phone, Ruler, Star, Wrench } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Clock3, MapPin, MessageCircle, PencilRuler, Phone, Ruler, Wrench } from "lucide-react";
 import type { ReactNode } from "react";
 import { ContactLink, QuoteForm } from "@/components/actions";
 import { JsonLd, SitePage, WhatsAppIcon } from "@/components/chrome";
@@ -46,10 +46,11 @@ function QuotePanel({ locale, service }: { locale: Locale; service?: Service }) 
     <section className="quote-section" id="contact" aria-labelledby="quote-title">
       <div className="container quote-layout" id="quote">
         <div className="quote-copy">
-          <h2 id="quote-title">{ar ? "خلّنا نبدأ بمقاس مساحتك" : "Let’s start with your space"}</h2>
-          <p>{ar ? "شاركنا مقاس الجدار أو صورة للمكان. نراجع الاستخدام والشكل المطلوب معك قبل تقدير العمل." : "Share a wall measurement or a photo of the room. We’ll review how you want to use it before working out an estimate."}</p>
+          <p className="eyebrow">{ar ? "ابدأ مشروعك" : "Your next project"}</p>
+          <h2 id="quote-title">{ar ? "مساحتك هي البداية." : "It starts with your space."}</h2>
+          <p>{ar ? "أرسل المقاسات التقريبية والتصميم الذي تفضّله. نراجع التفاصيل معك ونحدّد الخامات والتقسيم قبل تجهيز عرض السعر." : "Share the approximate measurements and the design you have in mind. We’ll discuss the layout and materials with you before preparing a quote."}</p>
           <div className="quote-phone">
-            <ContactLink className="button button-outline-light" event="phone_click" href={telHref} service={service?.slug}>
+            <ContactLink className="text-link" event="phone_click" href={telHref} service={service?.slug}>
               <Phone size={18} aria-hidden="true" />
               <bdi>{business.displayPhone}</bdi>
             </ContactLink>
@@ -100,24 +101,26 @@ export function HomePage({ locale, reviewSection }: { locale: Locale; reviewSect
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero-frame">
           <div className="hero-content">
-            <p className="place-label"><MapPin size={17} aria-hidden="true" />{business.neighborhood[locale]}</p>
-            <h1 id="hero-title">{ar ? <>دواليب وخزائن <span>تفصيل على مقاس بيتك</span></> : <>Custom wardrobes and cabinets <span>made for your space</span></>}</h1>
-            <p className="hero-description">{ar ? "من دولاب ملابس إلى غرفة متكاملة، نرتّب التخزين على احتياجك وننفّذ القطع ونركّبها داخل الرياض." : "From a single wardrobe to a full dressing room, we design storage around your needs, then build and fit it in Riyadh."}</p>
+            <p className="eyebrow">{ar ? "خزائن وأثاث حسب المقاس في الرياض" : "Bespoke wardrobes & furniture · Riyadh"}</p>
+            <h1 id="hero-title">{ar ? <>دواليب وخزائن<span>تُفصّل على مقاسك.</span></> : <>Made for your space.<span>Crafted for your home.</span></>}</h1>
+            <p className="hero-description">{ar ? "تقسيم يناسب احتياجك، وخشب ينسجم مع بيتك. نصمّم ونفصّل دواليب الملابس والخزائن وغرف الملابس، من رفع المقاسات إلى التركيب." : "Thoughtful storage, a considered finish and a place for everything. We design, make and fit wardrobes, cabinets and dressing rooms around your home."}</p>
             <div className="buttons">
-              <a className="button button-primary" href="#quote">{ar ? "اطلب تقديرًا لمشروعك" : "Request an estimate"}<ArrowUpRight size={19} aria-hidden="true" /></a>
-              <Link className="button button-outline" href={sitePath(locale, "/services")} prefetch={false}>{ar ? "استعرض الخدمات" : "Explore services"}</Link>
+              <a className="button button-primary" href="#quote">{ar ? "اطلب عرض سعر" : "Request a quote"}<ArrowUpRight size={18} aria-hidden="true" /></a>
+              <Link className="text-link hero-services" href={sitePath(locale, "/services")} prefetch={false}>{ar ? "اكتشف خدماتنا" : "Explore services"}<ArrowUpRight size={17} aria-hidden="true" /></Link>
             </div>
             <a className="hero-rating" href="#reviews">
-              <Star size={18} fill="currentColor" aria-hidden="true" />
-              <bdi>{mapRating.average.toFixed(1)} / 5</bdi>
-              <span>{ar ? `من ${mapRating.count} تقييمًا على Google` : `from ${mapRating.count} Google reviews`}</span>
+              <span className="hero-stars" aria-hidden="true">★★★★★</span>
+              <bdi>{mapRating.average.toFixed(1)}</bdi>
+              <span>{ar ? `${mapRating.count} تقييمًا على Google` : `${mapRating.count} reviews on Google`}</span>
             </a>
           </div>
           <figure className="hero-media">
-            <Image src={business.image} alt={business.imageAlt[locale]} fill preload sizes="(max-width: 720px) calc(100vw - 2rem), (max-width: 1340px) 44vw, 575px" />
+            <div className="hero-image">
+              <Image src={business.image} alt={business.imageAlt[locale]} fill preload sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1380px) 50vw, 650px" />
+            </div>
             <figcaption>
-              <span>{ar ? "من تنفيذ ياسر للنجارة" : "Fitted by Yasser Carpentry"}</span>
               <strong>{ar ? "دولاب ملابس بإضاءة مدمجة" : "Fitted wardrobe with integrated lighting"}</strong>
+              <span>{ar ? "من تنفيذ ياسر للنجارة" : "Fitted by Yasser Carpentry"}</span>
             </figcaption>
           </figure>
         </div>
@@ -127,8 +130,9 @@ export function HomePage({ locale, reviewSection }: { locale: Locale; reviewSect
         <div className="container">
           <div className="section-heading">
             <div>
-              <h2 id="services-title">{ar ? "التخزين يبدأ من طريقة استخدامك" : "Storage designed around your routine"}</h2>
-              <p>{ar ? "اختر الخدمة المناسبة وشوف خيارات التقسيم والتشطيب قبل طلب تقدير." : "Explore the layouts, features and finishes before asking for an estimate."}</p>
+              <p className="eyebrow">{ar ? "خدماتنا" : "Our services"}</p>
+              <h2 id="services-title">{ar ? "تفصيل يخدم مساحتك." : "Thoughtfully made for every room."}</h2>
+              <p>{ar ? "من دولاب واحد إلى غرفة ملابس متكاملة، اختر ما يحتاجه منزلك واطّلع على خيارات التنفيذ." : "From one cabinet to a complete dressing room, explore the layouts and fitting options for your home."}</p>
             </div>
             <Link className="text-link" href={sitePath(locale, "/services")} prefetch={false}>{ar ? "جميع الخدمات" : "All services"}<ArrowUpRight size={19} aria-hidden="true" /></Link>
           </div>
@@ -137,20 +141,19 @@ export function HomePage({ locale, reviewSection }: { locale: Locale; reviewSect
           </div>
           <div className="service-shortcuts">
             {services.slice(3).map(service => (
-              <Link key={service.slug} href={sitePath(locale, "/services/" + service.slug)} prefetch={false}>{service.copy[locale].name}</Link>
+              <Link key={service.slug} href={sitePath(locale, "/services/" + service.slug)} prefetch={false}>{service.copy[locale].name}<ArrowUpRight size={16} aria-hidden="true" /></Link>
             ))}
           </div>
         </div>
       </section>
 
-      {reviewSection}
-
       <section className="section gallery-section" id="gallery" aria-labelledby="gallery-title">
         <div className="container">
           <div className="section-heading">
             <div>
-              <h2 id="gallery-title">{ar ? "نماذج تصميم لمساحات مختلفة" : "Design ideas for different rooms"}</h2>
-              <p>{ar ? "أفكار للخامات والتقسيم والإضاءة تساعدك توضح رؤيتك قبل التفصيل." : "References for finishes, layouts and lighting to help you plan your project."}</p>
+              <p className="eyebrow">{ar ? "نماذج التصميم" : "Design inspiration"}</p>
+              <h2 id="gallery-title">{ar ? "اختر التفاصيل التي تشبه بيتك." : "Find the details that feel like home."}</h2>
+              <p>{ar ? "نماذج للخامات والتقسيم والإضاءة، نطوّرها معك لتناسب مقاسات المكان وطريقة استخدامه." : "Ideas for finishes, layouts and lighting that we can develop to suit your room and everyday needs."}</p>
             </div>
             <ContactLink className="text-link" href={business.map} event="portfolio_view" external>
               {ar ? "صور النشاط على خرائط جوجل" : "Business photos on Google Maps"}<ArrowUpRight size={19} aria-hidden="true" />
@@ -162,7 +165,7 @@ export function HomePage({ locale, reviewSection }: { locale: Locale; reviewSect
               if (!service) return null;
               return (
                 <Link key={item.slug} href={sitePath(locale, "/services/" + item.slug)} className="gallery-card" prefetch={false}>
-                  <Image src={service.image} alt={service.copy[locale].imageAlt} fill sizes={index === 0 ? "(max-width: 720px) calc(100vw - 2rem), (max-width: 1340px) 53vw, 690px" : "(max-width: 720px) 45vw, (max-width: 1340px) 41vw, 530px"} />
+                  <div className="gallery-image"><Image src={service.image} alt={service.copy[locale].imageAlt} fill sizes={index === 0 ? "(max-width: 760px) calc(100vw - 2rem), (max-width: 1380px) 55vw, 710px" : "(max-width: 760px) 45vw, (max-width: 1380px) 40vw, 510px"} /></div>
                   <span>{item.title[locale]} <ArrowUpRight size={18} aria-hidden="true" /></span>
                 </Link>
               );
@@ -171,9 +174,11 @@ export function HomePage({ locale, reviewSection }: { locale: Locale; reviewSect
         </div>
       </section>
 
+      {reviewSection}
+
       <section className="section" id="process" aria-labelledby="process-title">
         <div className="container">
-          <div className="section-heading"><div><h2 id="process-title">{ar ? "من الفكرة إلى التركيب" : "From the first sketch to fitting"}</h2></div></div>
+          <div className="section-heading"><div><p className="eyebrow">{ar ? "خطوات التنفيذ" : "Our process"}</p><h2 id="process-title">{ar ? "تفاصيل واضحة، من البداية." : "Considered from the first step."}</h2></div></div>
           <ol className="steps-grid">
             {steps.map(({ Icon, name, detail }) => (
               <li key={name.en}>
@@ -198,7 +203,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
         <div className="container">
           <Breadcrumbs locale={locale} name={ar ? "الخدمات" : "Services"} />
           <h1>{ar ? "خدمات النجارة حسب المقاس في الرياض" : "Made-to-measure carpentry services in Riyadh"}</h1>
-          <p>{ar ? "صفحة لكل خدمة توضح خيارات التصميم والتنفيذ والتفاصيل المطلوبة لتقدير العمل." : "Find the right service and see the options and details needed for an estimate."}</p>
+          <p>{ar ? "دواليب وخزائن وغرف نوم وديكورات خشبية. نختار التقسيم والخامات معك، وننفّذ القطع حسب مقاسات منزلك." : "Wardrobes, fitted cabinets, bedrooms and timber interiors. Explore the layouts, materials and details we can tailor to your home."}</p>
           <nav className="category-nav" aria-label={ar ? "أقسام الخدمات" : "Service categories"}>
             {groups.map(group => <a key={group} href={"#" + group}>{groupNames[group][locale]}</a>)}
           </nav>
@@ -235,8 +240,8 @@ export function ServicePage({ locale, service }: { locale: Locale; service: Serv
               <h1>{copy.heading}</h1>
               <p>{copy.summary}</p>
               <div className="buttons">
-                <a className="button button-primary" href="#quote">{ar ? "اطلب تقديرًا" : "Request an estimate"}<ArrowUpRight size={19} aria-hidden="true" /></a>
-                <ContactLink className="button button-outline-light" href={whatsAppHref(message)} event="whatsapp_click" service={service.slug} external>
+                <a className="button button-primary" href="#quote">{ar ? "اطلب عرض سعر" : "Request a quote"}<ArrowUpRight size={19} aria-hidden="true" /></a>
+                <ContactLink className="button button-outline" href={whatsAppHref(message)} event="whatsapp_click" service={service.slug} external>
                   <WhatsAppIcon size={20} />{ar ? "اسأل عن الخدمة" : "Ask about this service"}
                 </ContactLink>
               </div>
