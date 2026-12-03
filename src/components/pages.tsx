@@ -1,18 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, ChevronDown, Clock3, MapPin, MessageCircle, PencilRuler, Phone, Ruler, Wrench } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Clock3, MapPin, MessageCircle, PencilRuler, Phone, Ruler, Star, Wrench } from "lucide-react";
+import type { ReactNode } from "react";
 import { ContactLink, QuoteForm } from "@/components/actions";
 import { JsonLd, SitePage, WhatsAppIcon } from "@/components/chrome";
 import { businessGraph, serviceGraph } from "@/lib/seo";
+import { mapRating } from "@/lib/reviews";
 import { business, sitePath, telHref, whatsAppHref, serviceMessage, type Locale } from "@/lib/site";
 import { groups, groupNames, services, relatedServices, type Service } from "@/lib/services";
 
 function ServiceCard({ locale, service }: { locale: Locale; service: Service }) {
   const copy = service.copy[locale];
   return (
-    <Link className="service-card" href={sitePath(locale, "/services/" + service.slug)}>
+    <Link className="service-card" href={sitePath(locale, "/services/" + service.slug)} prefetch={false}>
       <div className="service-card-image">
-        <Image src={service.image} alt={copy.imageAlt} fill sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 31vw" />
+        <Image src={service.image} alt={copy.imageAlt} fill sizes="(max-width: 460px) calc(100vw - 2rem), (max-width: 980px) 46vw, (max-width: 1340px) 30vw, 400px" />
       </div>
       <div className="service-card-text">
         <div>
@@ -89,7 +91,7 @@ const inspirations = [
   { slug: "coffee-corners", title: { ar: "ركن قهوة بتخزين مدمج", en: "Coffee corner with built-in storage" } },
 ] as const;
 
-export function HomePage({ locale }: { locale: Locale }) {
+export function HomePage({ locale, reviewSection }: { locale: Locale; reviewSection: ReactNode }) {
   const ar = locale === "ar";
   const featured = services.slice(0, 3);
   return (
@@ -99,16 +101,20 @@ export function HomePage({ locale }: { locale: Locale }) {
         <div className="container hero-frame">
           <div className="hero-content">
             <p className="place-label"><MapPin size={17} aria-hidden="true" />{business.neighborhood[locale]}</p>
-            <h1 id="hero-title">{ar ? <>تفصيل دواليب وخزائن<br /> <span>على مقاس بيتك</span></> : <>Custom wardrobes and cabinets <span>made for your space</span></>}</h1>
+            <h1 id="hero-title">{ar ? <>دواليب وخزائن <span>تفصيل على مقاس بيتك</span></> : <>Custom wardrobes and cabinets <span>made for your space</span></>}</h1>
             <p className="hero-description">{ar ? "من دولاب ملابس إلى غرفة متكاملة، نرتّب التخزين على احتياجك وننفّذ القطع ونركّبها داخل الرياض." : "From a single wardrobe to a full dressing room, we design storage around your needs, then build and fit it in Riyadh."}</p>
             <div className="buttons">
               <a className="button button-primary" href="#quote">{ar ? "اطلب تقديرًا لمشروعك" : "Request an estimate"}<ArrowUpRight size={19} aria-hidden="true" /></a>
-              <Link className="button button-outline-light" href={sitePath(locale, "/services")}>{ar ? "استعرض الخدمات" : "Explore services"}</Link>
+              <Link className="button button-outline" href={sitePath(locale, "/services")} prefetch={false}>{ar ? "استعرض الخدمات" : "Explore services"}</Link>
             </div>
-            <div className="hero-note"><Ruler size={19} aria-hidden="true" />{ar ? "رفع المقاسات والتصنيع والتركيب" : "Measured, made and fitted"}</div>
+            <a className="hero-rating" href="#reviews">
+              <Star size={18} fill="currentColor" aria-hidden="true" />
+              <bdi>{mapRating.average.toFixed(1)} / 5</bdi>
+              <span>{ar ? `من ${mapRating.count} تقييمًا على Google` : `from ${mapRating.count} Google reviews`}</span>
+            </a>
           </div>
           <figure className="hero-media">
-            <Image src={business.image} alt={business.imageAlt[locale]} fill preload sizes="(max-width: 720px) 100vw, (max-width: 1200px) 52vw, 650px" />
+            <Image src={business.image} alt={business.imageAlt[locale]} fill preload sizes="(max-width: 720px) calc(100vw - 2rem), (max-width: 1340px) 44vw, 575px" />
             <figcaption>
               <span>{ar ? "من تنفيذ ياسر للنجارة" : "Fitted by Yasser Carpentry"}</span>
               <strong>{ar ? "دولاب ملابس بإضاءة مدمجة" : "Fitted wardrobe with integrated lighting"}</strong>
@@ -124,18 +130,20 @@ export function HomePage({ locale }: { locale: Locale }) {
               <h2 id="services-title">{ar ? "التخزين يبدأ من طريقة استخدامك" : "Storage designed around your routine"}</h2>
               <p>{ar ? "اختر الخدمة المناسبة وشوف خيارات التقسيم والتشطيب قبل طلب تقدير." : "Explore the layouts, features and finishes before asking for an estimate."}</p>
             </div>
-            <Link className="text-link" href={sitePath(locale, "/services")}>{ar ? "جميع الخدمات" : "All services"}<ArrowUpRight size={19} aria-hidden="true" /></Link>
+            <Link className="text-link" href={sitePath(locale, "/services")} prefetch={false}>{ar ? "جميع الخدمات" : "All services"}<ArrowUpRight size={19} aria-hidden="true" /></Link>
           </div>
           <div className="cards-grid">
             {featured.map(service => <ServiceCard key={service.slug} locale={locale} service={service} />)}
           </div>
           <div className="service-shortcuts">
             {services.slice(3).map(service => (
-              <Link key={service.slug} href={sitePath(locale, "/services/" + service.slug)}>{service.copy[locale].name}</Link>
+              <Link key={service.slug} href={sitePath(locale, "/services/" + service.slug)} prefetch={false}>{service.copy[locale].name}</Link>
             ))}
           </div>
         </div>
       </section>
+
+      {reviewSection}
 
       <section className="section gallery-section" id="gallery" aria-labelledby="gallery-title">
         <div className="container">
@@ -149,12 +157,12 @@ export function HomePage({ locale }: { locale: Locale }) {
             </ContactLink>
           </div>
           <div className="gallery-grid">
-            {inspirations.map(item => {
+            {inspirations.map((item, index) => {
               const service = services.find(entry => entry.slug === item.slug);
               if (!service) return null;
               return (
-                <Link key={item.slug} href={sitePath(locale, "/services/" + item.slug)} className="gallery-card">
-                  <Image src={service.image} alt={service.copy[locale].imageAlt} fill sizes="(max-width: 720px) 95vw, (max-width: 1180px) 50vw, 550px" />
+                <Link key={item.slug} href={sitePath(locale, "/services/" + item.slug)} className="gallery-card" prefetch={false}>
+                  <Image src={service.image} alt={service.copy[locale].imageAlt} fill sizes={index === 0 ? "(max-width: 720px) calc(100vw - 2rem), (max-width: 1340px) 53vw, 690px" : "(max-width: 720px) 45vw, (max-width: 1340px) 41vw, 530px"} />
                   <span>{item.title[locale]} <ArrowUpRight size={18} aria-hidden="true" /></span>
                 </Link>
               );
@@ -234,7 +242,7 @@ export function ServicePage({ locale, service }: { locale: Locale; service: Serv
               </div>
             </div>
             <div className="detail-media">
-              <Image src={service.image} alt={copy.imageAlt} fill preload sizes="(max-width: 720px) 96vw, 48vw" />
+              <Image src={service.image} alt={copy.imageAlt} fill preload sizes="(max-width: 720px) calc(100vw - 2rem), (max-width: 1340px) 44vw, 565px" />
             </div>
           </div>
         </div>
