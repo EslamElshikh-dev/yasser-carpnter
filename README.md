@@ -1,60 +1,24 @@
-# 🪚 Yasser Carpentry | ياسر للنجارة
+# ياسر للنجارة | Yasser Carpentry
 
-A fully responsive, local SEO-optimized website for "Yasser Carpentry" services in Riyadh.
+موقع ثنائي اللغة لأعمال النجارة والتفصيل حسب المقاس في حي المصيف بالرياض. لكل خدمة صفحة عربية وصفحة إنجليزية تتضمن تفاصيل التنفيذ، صور التصميم ووسيلة طلب تقدير عبر واتساب.
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen.svg)](https://eslamelshikh-dev.github.io/yasser-carpnter)
+[الموقع على Vercel](https://yasser-carpenter-riyadh.vercel.app/) · [English website](https://yasser-carpenter-riyadh.vercel.app/en)
 
----
+## Development
 
-## 🇬🇧 English
+Requires Node.js 24 and npm. The application uses Next.js App Router and TypeScript. Service content is maintained in `src/lib/services.ts` and contact details in `src/lib/site.ts`.
 
-### About The Project
-A professional local service website developed specifically for carpentry and custom furniture manufacturing in Riyadh, Saudi Arabia. The project is heavily optimized for Local SEO, features a modern UI/UX, and provides seamless WhatsApp integration for instant customer communication.
+```sh
+npm ci
+npm run dev
+npm run typecheck
+npm run build
+```
 
-### Key Features
-- **100% Responsive Design:** Flawless experience on desktops, tablets, and mobile devices.
-- **Local SEO Optimized:** Includes Schema Markup (LocalBusiness, FAQ, Service) and Meta tags.
-- **PWA Ready:** Manifest and icons configured for a native app-like experience.
-- **WhatsApp Integration:** Direct lead generation with pre-filled forms sending data directly to WhatsApp.
-- **Fast Performance:** Clean code architecture ensuring rapid loading speeds.
+Vercel builds the `main` branch. The canonical origin defaults to the production Vercel domain and can be overridden with `NEXT_PUBLIC_SITE_URL` when a custom domain is configured. The GitHub Pages entry point is retained for existing visitors.
 
-### Built With
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- JSON-LD (Structured Data)
+The quote form opens an editable WhatsApp message instead of storing submissions. The genuine wardrobe photo comes from the business’s Google Maps gallery. The other catalogue images came from the prior website and are presented as design references.
 
----
+## Developed by
 
-<div dir="rtl" align="right">
-
-## 🇸🇦 العربية
-
-### نبذة عن المشروع
-موقع خدمات محلية احترافي مصمم خصيصا لأعمال النجارة وتفصيل الأثاث في مدينة الرياض المملكة العربية السعودية تم بناء المشروع مع التركيز القوي على تحسين محركات البحث المحلية وتوفير تجربة مستخدم عصرية مع دمج ذكي لخدمة واتساب لتسهيل تواصل العملاء
-
-### المميزات الرئيسية
-* **تصميم متجاوب بالكامل** تجربة تصفح مثالية على جميع الأجهزة المحمولة والمكتبية
-* **مهيأ لمحركات البحث** يحتوي على أكواد الميتا وسكيما الهيكلية لدعم الظهور المحلي
-* **تطبيق ويب PWA** جاهز للعمل كتطبيق على الهواتف الذكية
-* **ربط مباشر مع واتساب** نموذج تواصل ذكي يحول طلبات العملاء مباشرة إلى واتساب
-* **أداء عالي وسريع** كود برمجي نظيف يضمن سرعة تحميل فائقة
-
-### التقنيات المستخدمة
-* HTML5
-* CSS3
-* JavaScript
-* JSON-LD
-
-</div>
-
----
-
-## 👨‍💻 Developed By
-
-**Eslam Elshikh**  
-*Google Developer & Product's Expert | Cyber Security Engineer | UI/UX Designer*
-
-- 🌐 [eslam-elshikh.com](https://eslam-elshikh.com)
-- 📝 [blog.eslam-elshikh.com](https://blog.eslam-elshikh.com)
-- 🐙 GitHub: [@EslamElshikh-dev](https://github.com/EslamElshikh-dev)
+[Eng. Eslam Elshikh](https://www.eslam-elshikh.com/) · [GitHub](https://github.com/EslamElshikh-dev)
