@@ -16,7 +16,7 @@ export function WhatsAppIcon({ size = 21, ...props }: LucideProps) {
 
 function Brand({ locale, inverse = false }: { locale: Locale; inverse?: boolean }) {
   return (
-    <Link className={"brand" + (inverse ? " brand-inverse" : "")} href={sitePath(locale)} aria-label={business.name[locale]}>
+    <Link className={"brand" + (inverse ? " brand-inverse" : "")} href={sitePath(locale)} aria-label={business.name[locale]} prefetch={false}>
       <Image src="/brand.webp" alt="" width={47} height={47} className="brand-mark" />
       <span>
         <strong>{business.name[locale]}</strong>
@@ -44,6 +44,7 @@ export function Header({ locale, pagePath }: { locale: Locale; pagePath: string 
             <Link
               key={item.path}
               href={item.path === "/#gallery" ? sitePath(locale) + "#gallery" : sitePath(locale, item.path)}
+              prefetch={false}
               aria-current={(item.path === "/services" && pagePath.startsWith("/services")) || item.path === pagePath ? "page" : undefined}
             >
               {item.label}
@@ -51,7 +52,7 @@ export function Header({ locale, pagePath }: { locale: Locale; pagePath: string 
           ))}
         </nav>
         <div className="header-actions">
-          <Link className="lang-link" href={sitePath(other, pagePath)} hrefLang={other === "ar" ? "ar-SA" : "en-SA"} lang={other} aria-label={ar ? "English" : "العربية"}>
+          <Link className="lang-link" href={sitePath(other, pagePath)} hrefLang={other === "ar" ? "ar-SA" : "en-SA"} lang={other} aria-label={ar ? "English" : "العربية"} prefetch={false}>
             <Globe2 size={17} aria-hidden="true" />
             <span>{ar ? "EN" : "عربي"}</span>
           </Link>
