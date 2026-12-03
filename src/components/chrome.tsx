@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock3, Globe2, MapPin, Phone, type LucideProps } from "lucide-react";
+import { Clock3, MapPin, Phone, type LucideProps } from "lucide-react";
 import { Analytics } from "@vercel/analytics/react";
 import { business, sitePath, telHref, whatsAppHref, type Locale } from "@/lib/site";
-import { ContactLink } from "@/components/actions";
+import { ContactLink, MobileMenu } from "@/components/actions";
 import type { ReactNode } from "react";
 
 export function WhatsAppIcon({ size = 21, ...props }: LucideProps) {
@@ -14,13 +14,13 @@ export function WhatsAppIcon({ size = 21, ...props }: LucideProps) {
   );
 }
 
-function Brand({ locale, inverse = false }: { locale: Locale; inverse?: boolean }) {
+function Brand({ locale }: { locale: Locale }) {
   return (
-    <Link className={"brand" + (inverse ? " brand-inverse" : "")} href={sitePath(locale)} aria-label={business.name[locale]} prefetch={false}>
-      <Image src="/brand.webp" alt="" width={47} height={47} className="brand-mark" />
+    <Link className="brand" href={sitePath(locale)} aria-label={business.name[locale]} prefetch={false}>
+      <Image src="/brand.webp" alt="" width={52} height={52} className="brand-mark" />
       <span>
         <strong>{business.name[locale]}</strong>
-        <small>{locale === "ar" ? "نجارة وتفصيل حسب المقاس" : "Made-to-measure joinery"}</small>
+        <small>{locale === "ar" ? "خزائن وأثاث حسب المقاس" : "Bespoke cabinets & furniture"}</small>
       </span>
     </Link>
   );
@@ -30,20 +30,24 @@ export function Header({ locale, pagePath }: { locale: Locale; pagePath: string 
   const ar = locale === "ar";
   const other = ar ? "en" : "ar";
   const nav = [
-    { path: "/", label: ar ? "الرئيسية" : "Home" },
-    { path: "/services", label: ar ? "الخدمات" : "Services" },
-    { path: "/#gallery", label: ar ? "أعمالنا" : "Our work" },
+    { path: "/services", label: ar ? "خدماتنا" : "Services" },
+    { path: "/#gallery", label: ar ? "نماذج التصميم" : "Design gallery" },
+    { path: "/#reviews", label: ar ? "آراء العملاء" : "Reviews" },
     { path: "/contact", label: ar ? "تواصل معنا" : "Contact" },
   ];
+  const links = nav.map(item => ({
+    href: item.path.includes("#") ? sitePath(locale) + item.path.slice(1) : sitePath(locale, item.path),
+    label: item.label,
+  }));
   return (
     <header className="site-header">
       <div className="container header-inner">
         <Brand locale={locale} />
         <nav className="primary-nav" aria-label={ar ? "القائمة الرئيسية" : "Main navigation"}>
-          {nav.map(item => (
+          {nav.map((item, index) => (
             <Link
               key={item.path}
-              href={item.path === "/#gallery" ? sitePath(locale) + "#gallery" : sitePath(locale, item.path)}
+              href={links[index].href}
               prefetch={false}
               aria-current={(item.path === "/services" && pagePath.startsWith("/services")) || item.path === pagePath ? "page" : undefined}
             >
@@ -53,13 +57,13 @@ export function Header({ locale, pagePath }: { locale: Locale; pagePath: string 
         </nav>
         <div className="header-actions">
           <Link className="lang-link" href={sitePath(other, pagePath)} hrefLang={other === "ar" ? "ar-SA" : "en-SA"} lang={other} aria-label={ar ? "English" : "العربية"} prefetch={false}>
-            <Globe2 size={17} aria-hidden="true" />
             <span>{ar ? "EN" : "عربي"}</span>
           </Link>
-          <ContactLink href={telHref} event="phone_click" className="button header-call" label={ar ? "اتصل بياسر للنجارة" : "Call Yasser Carpentry"}>
-            <Phone size={17} aria-hidden="true" />
-            <span>{ar ? "اتصل الآن" : "Call now"}</span>
+          <ContactLink href={telHref} event="phone_click" className="header-call" label={ar ? "اتصل بياسر للنجارة" : "Call Yasser Carpentry"}>
+            <Phone size={19} strokeWidth={1.5} aria-hidden="true" />
           </ContactLink>
+          <a className="button button-primary header-quote" href={sitePath(locale) + "#quote"}>{ar ? "اطلب عرض سعر" : "Request a quote"}</a>
+          <MobileMenu locale={locale} links={[{ href: sitePath(locale), label: ar ? "الرئيسية" : "Home" }, ...links]} />
         </div>
       </div>
     </header>
@@ -72,8 +76,8 @@ function Footer({ locale }: { locale: Locale }) {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div>
-          <Brand locale={locale} inverse />
-          <p>{ar ? "دواليب وخزائن وأثاث خشبي يُفصّل على مقاس مساحتك وينفّذ داخل الرياض." : "Wardrobes, cabinets and fitted furniture made for your space in Riyadh."}</p>
+          <Brand locale={locale} />
+          <p>{ar ? "تفصيل دواليب الملابس والخزائن والأثاث الخشبي في الرياض. من اختيار التقسيم والخامات إلى التصنيع والتركيب." : "Made-to-measure wardrobes, cabinets and furniture in Riyadh. From planning the layout and finish to manufacture and fitting."}</p>
         </div>
         <div>
           <h2>{ar ? "الخدمات" : "Services"}</h2>
@@ -95,9 +99,10 @@ function Footer({ locale }: { locale: Locale }) {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} {business.name[locale]}</span>
-        <a href={business.developer} target="_blank" rel="noopener noreferrer">
-          <span className="credit-mark" aria-hidden="true">ES</span>
-          {ar ? "تصميم وتطوير المهندس إسلام الشيخ" : "Designed and built by Eng. Eslam Elshikh"}
+        <a href={business.developer} target="_blank" rel="noopener noreferrer" className="developer-credit" aria-label={ar ? "تصميم وتطوير إسلام الشيخ" : "Designed and built by Eslam Elshikh"}>
+          <Image src="/eslam-signature.webp" alt="" width={27} height={27} className="credit-mark" />
+          <span className="credit-full">{ar ? "تصميم وتطوير إسلام الشيخ" : "Designed by Eslam Elshikh"}</span>
+          <span className="credit-short">{ar ? "إسلام الشيخ" : "Eslam Elshikh"}</span>
         </a>
       </div>
     </footer>

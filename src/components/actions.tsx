@@ -1,11 +1,36 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { ArrowUpRight, Send } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Menu, Send, X } from "lucide-react";
 import type { FormEvent, ReactNode } from "react";
 import { type Locale, whatsAppHref } from "@/lib/site";
 
 type EventName = "phone_click" | "whatsapp_click" | "map_click" | "portfolio_view";
+
+export function MobileMenu({ locale, links }: { locale: Locale; links: { href: string; label: string }[] }) {
+  const ar = locale === "ar";
+  return (
+    <details className="mobile-menu" onKeyDown={event => {
+      if (event.key === "Escape") {
+        event.currentTarget.open = false;
+        event.currentTarget.querySelector("summary")?.focus();
+      }
+    }}>
+      <summary aria-label={ar ? "قائمة الموقع" : "Site menu"}>
+        <Menu className="menu-open-icon" size={23} strokeWidth={1.5} aria-hidden="true" />
+        <X className="menu-close-icon" size={23} strokeWidth={1.5} aria-hidden="true" />
+      </summary>
+      <nav aria-label={ar ? "قائمة الجوال" : "Mobile navigation"}>
+        {links.map(link => (
+          <Link key={link.href} href={link.href} prefetch={false} onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}>
+            {link.label}<ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        ))}
+      </nav>
+    </details>
+  );
+}
 
 export function ContactLink({
   href, event, children, className, label, service, external,
@@ -71,7 +96,7 @@ export function QuoteForm({ locale, options, initialService }: {
         </label>
         <label>
           {ar ? "الحي في الرياض" : "Neighbourhood in Riyadh"}
-          <input name="district" maxLength={80} placeholder={ar ? "مثال: المصيف" : "e.g. Al Masif"} />
+          <input name="district" maxLength={80} placeholder={ar ? "مثل حي المصيف" : "e.g. Al Masif"} />
         </label>
         <label>
           {ar ? "المقاسات التقريبية" : "Approximate dimensions"}
@@ -79,7 +104,7 @@ export function QuoteForm({ locale, options, initialService }: {
         </label>
         <label className="full-field">
           {ar ? "تفاصيل تساعدنا على فهم طلبك" : "Tell us about your project"}
-          <textarea name="details" rows={3} maxLength={700} placeholder={ar ? "مثال: دولاب سحّاب ورفوف للأحذية" : "e.g. Sliding doors and shoe shelves"} />
+          <textarea name="details" rows={3} maxLength={700} placeholder={ar ? "نوع الأبواب، عدد الأقسام، والخامات التي تفضّلها" : "Door style, storage sections and your preferred finish"} />
         </label>
       </div>
       <button className="button button-primary" type="submit">

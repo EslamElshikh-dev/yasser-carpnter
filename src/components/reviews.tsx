@@ -14,7 +14,8 @@ export function Reviews({ locale }: { locale: Locale }) {
     <section className="section review-section" id="reviews" aria-labelledby="reviews-heading">
       <div className="container reviews-layout">
         <div className="reviews-summary">
-          <h2 id="reviews-heading">{ar ? "وش قالوا عن شغلنا؟" : "What our customers say"}</h2>
+          <p className="eyebrow">{ar ? "آراء العملاء" : "Customer reviews"}</p>
+          <h2 id="reviews-heading">{ar ? "آراء من تعاملوا معنا." : "From our customers."}</h2>
           <div className="reviews-score">
             <p dir="ltr">{rating}<span> / 5</span></p>
             <div>
